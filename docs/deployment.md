@@ -3,6 +3,18 @@
 The repository contains two applications. Supabase must be hosted separately;
 the local Docker addresses in `.env.local` cannot be used by either platform.
 
+## Configured targets
+
+- Frontend: https://battery-store-kappa.vercel.app
+- Frontend project: https://vercel.com/quandeeptryuit/battery-store
+- API: https://battery-store-api-4st1.onrender.com
+- API dashboard: https://dashboard.render.com/web/srv-dce1pq61egvs738u4ojg
+- Supabase: https://supabase.com/dashboard/project/vubrjzntbyevavxpckye
+
+The frontend functions, API and database use Singapore. GitHub `main` is linked
+to both application services for automatic deployment. Render's build filter
+limits API deploys to backend and Render configuration changes.
+
 ## Render API
 
 Use `render.yaml` to create the service, or configure a Python web service with:
@@ -54,6 +66,9 @@ Keep database passwords, access tokens and service-role keys outside Git.
 - Node.js: 24.x, matching `.node-version`
 - Install command: `npm ci`
 - Build command: `npm run build`
+
+`frontend/vercel.json` places server functions in `sin1`, close to the database
+and API. The frontend Root Directory setting must remain `frontend`.
 
 Configure these variables before building:
 

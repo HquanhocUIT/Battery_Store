@@ -2,6 +2,18 @@
 
 Website bán ắc quy của Ắc Quy Thanh Tuấn tại 301 Cộng Hòa, Tân Bình, TP.HCM. Frontend và backend nằm ở hai thư mục riêng để chạy độc lập.
 
+## Deployment targets
+
+- Storefront: https://battery-store-kappa.vercel.app
+- API health: https://battery-store-api-4st1.onrender.com/api/health
+- Supabase: https://supabase.com/dashboard/project/vubrjzntbyevavxpckye
+
+Deployment configuration and verification steps are in [docs/deployment.md](docs/deployment.md).
+Production uses a separate database; local Auth users, customer records and
+orders are not copied by migrations. Create the production administrator using
+the provisioning instructions below. Keep all passwords and access tokens out
+of Git.
+
 ## Project layout
 
 ```text
