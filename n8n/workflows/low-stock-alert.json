@@ -1,0 +1,10 @@
+{
+  "name": "low-stock-alert",
+  "nodes": [],
+  "pinData": {},
+  "connections": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
