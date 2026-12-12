@@ -14,8 +14,8 @@ import {
   Zap,
 } from "lucide-react";
 import { getProducts } from "@/server/repositories/productRepository";
-import { getVehicleSearchOptions } from "@/server/repositories/vehicleRepository";
-import { VehicleSearch } from "@/components/vehicle-search";
+import { getCatalogBrands } from "@/lib/catalog-filters";
+import { BatteryBrandSearch } from "@/components/battery-brand-search";
 import { FeaturedProductCard } from "@/components/product/featured-product-card";
 import { HeroMotion } from "@/components/hero-motion";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -76,10 +76,8 @@ function selectFeatured(products: Product[]) {
 }
 
 export default async function HomePage() {
-  const [{ products, error }, vehicleOptions] = await Promise.all([
-    getProducts(),
-    getVehicleSearchOptions(),
-  ]);
+  const { products, error } = await getProducts();
+  const brands = getCatalogBrands(products);
   const featured = selectFeatured(products);
 
   return (
@@ -172,7 +170,7 @@ export default async function HomePage() {
         </div>
 
         <div className="page-wrap" data-reveal="rise" data-reveal-delay="240">
-          <VehicleSearch {...vehicleOptions} />
+          <BatteryBrandSearch brands={brands} />
         </div>
 
         <div className="page-wrap store-hero-bottom">
