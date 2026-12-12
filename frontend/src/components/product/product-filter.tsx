@@ -2,6 +2,8 @@
 
 interface ProductFilterProps {
   brands: readonly string[];
+  brandCounts: ReadonlyMap<string, number>;
+  totalCount: number;
   selectedBrands: readonly string[];
   multiSelect: boolean;
   onToggleBrand: (brand: string) => void;
@@ -11,6 +13,8 @@ interface ProductFilterProps {
 
 export function ProductFilter({
   brands,
+  brandCounts,
+  totalCount,
   selectedBrands,
   multiSelect,
   onToggleBrand,
@@ -19,59 +23,59 @@ export function ProductFilter({
 }: ProductFilterProps) {
   const options = [...new Set([...brands, ...selectedBrands])];
 
-  function chipClass(active: boolean) {
+  function tabClass(active: boolean) {
     return (
-      "inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] focus-visible:ring-offset-2 " +
+      "relative inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 border-b-2 px-1.5 pb-2.5 pt-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] " +
       (active
-        ? "border-[var(--ink)] bg-[var(--ink)] text-white"
-        : "border-[var(--line)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--ink)]/40 hover:bg-white")
+        ? "border-[var(--forest)] font-bold text-[var(--ink)]"
+        : "border-transparent font-medium text-[var(--muted)] hover:border-[var(--brand-secondary)] hover:text-[var(--ink)]")
     );
   }
 
   return (
-    <div className="border-b border-[var(--line)] p-4 sm:px-5">
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-          Thương hiệu
-        </h2>
-        <label className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-[var(--muted)] transition hover:text-[var(--ink)]">
-          <input
-            type="checkbox"
-            checked={multiSelect}
-            onChange={(event) => onMultiSelectChange(event.target.checked)}
-            className="size-3.5 cursor-pointer rounded border-[var(--line)] accent-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)]"
-          />
-          Chọn nhiều hãng
-        </label>
-      </div>
+    <div className="flex flex-1 flex-wrap items-center justify-between gap-x-6 gap-y-2">
       <div
         role="group"
         aria-label="Lọc theo thương hiệu"
-        className="-mx-1 flex gap-2 overflow-x-auto px-1 py-0.5 sm:flex-wrap"
+        className="-mb-px flex items-center gap-5 overflow-x-auto sm:flex-wrap sm:gap-6"
       >
         <button
           type="button"
           aria-pressed={selectedBrands.length === 0}
           onClick={onClearBrands}
-          className={chipClass(selectedBrands.length === 0)}
+          className={tabClass(selectedBrands.length === 0)}
         >
-          Tất cả
+          <span>Tất cả</span>
+          <span className="font-mono text-xs text-[var(--muted)]">{totalCount}</span>
         </button>
+
         {options.map((brand) => {
           const active = selectedBrands.includes(brand);
+          const count = brandCounts.get(brand) ?? 0;
           return (
             <button
               key={brand}
               type="button"
               aria-pressed={active}
               onClick={() => onToggleBrand(brand)}
-              className={chipClass(active)}
+              className={tabClass(active)}
             >
-              {brand}
+              <span>{brand}</span>
+              <span className="font-mono text-xs text-[var(--muted)]">{count}</span>
             </button>
           );
         })}
       </div>
+
+      <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 pb-1 text-xs font-medium text-[var(--muted)] transition hover:text-[var(--ink)]">
+        <input
+          type="checkbox"
+          checked={multiSelect}
+          onChange={(event) => onMultiSelectChange(event.target.checked)}
+          className="size-3.5 cursor-pointer rounded border-[var(--line)] accent-[var(--forest)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)]"
+        />
+        Chọn nhiều hãng
+      </label>
     </div>
   );
 }

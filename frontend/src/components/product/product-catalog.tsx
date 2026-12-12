@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight, RotateCcw, Search } from "lucide-react";
 import type { Product } from "@/types/product";
 import { useCatalogFilters } from "@/hooks/useCatalogFilters";
 import { ProductFilter } from "@/components/product/product-filter";
@@ -34,6 +35,15 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
     clearFilters,
   } = useCatalogFilters(products);
 
+  const brandCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const product of products) {
+      const name = product.brand || "Khác";
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    return counts;
+  }, [products]);
+
   const brandGroups = useMemo(() => {
     const grouped = new Map<string, Product[]>();
     for (const product of results) {
@@ -59,53 +69,68 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
 
   return (
     <>
-      <section
-        aria-label="Tìm kiếm và lọc sản phẩm"
-        className="rounded-xl border border-[var(--line)] bg-[var(--surface)]"
-      >
+      <nav aria-label="Đường dẫn" className="flex items-center gap-2 text-xs text-[var(--muted)]">
+        <Link
+          href="/"
+          className="rounded-sm transition hover:text-[var(--ink)] focus-visible:outline-[var(--forest)]"
+        >
+          Trang chủ
+        </Link>
+        <ChevronRight size={13} aria-hidden="true" />
+        <span aria-current="page" className="font-medium text-[var(--ink)]">
+          Sản phẩm
+        </span>
+      </nav>
+
+      <header className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Danh mục ắc quy
+          </h1>
+          <span
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="rounded-full bg-[var(--brand-secondary-soft)] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[var(--ink)]"
+          >
+            {results.length.toLocaleString("vi-VN")}
+          </span>
+        </div>
+
+        <ProductToolbar
+          query={filters.query}
+          sort={filters.sort}
+          onQueryChange={setQuery}
+          onSortChange={setSort}
+        />
+      </header>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)]">
         <ProductFilter
           brands={brands}
+          brandCounts={brandCounts}
+          totalCount={products.length}
           selectedBrands={filters.brands}
           multiSelect={filters.multiSelect}
           onToggleBrand={toggleBrand}
           onClearBrands={clearBrands}
           onMultiSelectChange={setMultiSelect}
         />
-        <ProductToolbar
-          query={filters.query}
-          sort={filters.sort}
-          resultCount={results.length}
-          hasActiveFilters={hasActiveFilters}
-          onQueryChange={setQuery}
-          onSortChange={setSort}
-          onClearFilters={clearFilters}
-        />
-      </section>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mb-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[var(--forest)] transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)]"
+          >
+            <RotateCcw size={13} aria-hidden="true" />
+            Đặt lại
+          </button>
+        )}
+      </div>
 
-      <div id="catalog-results" className="mt-7 scroll-mt-36" aria-label="Kết quả sản phẩm">
+      <div id="catalog-results" className="mt-8 scroll-mt-36" aria-label="Kết quả sản phẩm">
         {results.length ? (
-          <div className="space-y-8">
-            {showMultipleSections && (
-              <nav
-                aria-label="Chuyển nhanh đến khối hãng"
-                className="flex flex-wrap items-center gap-2 text-xs"
-              >
-                <span className="mr-1 font-semibold text-[var(--muted)]">Đi nhanh tới hãng:</span>
-                {brandGroups.map(({ brand, anchorId, items }) => (
-                  <a
-                    key={brand}
-                    href={`#${anchorId}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 font-semibold text-[var(--ink)] transition hover:border-[var(--forest)] hover:text-[var(--forest)]"
-                  >
-                    <span>{brand}</span>
-                    <span className="font-mono text-[11px] text-[var(--muted)]">
-                      ({items.length})
-                    </span>
-                  </a>
-                ))}
-              </nav>
-            )}
-
+          <div className="space-y-9">
             {brandGroups.map(({ brand, anchorId, items }, sectionIndex) => {
               const isWarmTint = sectionIndex % 2 === 1;
               const isSingleSelectedBrand =
@@ -127,18 +152,16 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
                         className="h-7 w-1 rounded-full bg-[var(--forest)]"
                         aria-hidden="true"
                       />
-                      <div>
-                        <div className="flex items-baseline gap-2.5">
-                          <h2
-                            id={`${anchorId}-title`}
-                            className="text-xl font-extrabold tracking-tight text-[var(--ink)] sm:text-2xl"
-                          >
-                            Ắc quy {brand}
-                          </h2>
-                          <span className="font-mono text-xs font-semibold text-[var(--muted)]">
-                            {items.length} mẫu
-                          </span>
-                        </div>
+                      <div className="flex items-baseline gap-2.5">
+                        <h2
+                          id={`${anchorId}-title`}
+                          className="text-xl font-extrabold tracking-tight text-[var(--ink)] sm:text-2xl"
+                        >
+                          Ắc quy {brand}
+                        </h2>
+                        <span className="font-mono text-xs font-semibold text-[var(--muted)]">
+                          {items.length} mẫu
+                        </span>
                       </div>
                     </div>
 
@@ -180,7 +203,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
             })}
           </div>
         ) : (
-          <div className="animate-fade-up rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] px-5 py-16 text-center">
+          <div className="animate-fade-up rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] px-5 py-16 text-center">
             <Search
               size={26}
               strokeWidth={1.5}
