@@ -1,5 +1,6 @@
 import { getSupabaseEnvironment } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { storefrontConfig } from "@/lib/storefront-config";
 import type { Category, Product, ProductCondition, VehicleType } from "@/types/product";
 
 interface ProductRow {
@@ -49,8 +50,8 @@ function mapProduct(row: ProductRow): Product {
     capacity_ah: Number(row.capacity_ah),
     cca: row.cca,
     warranty_months: row.warranty_months,
-    retail_price: Number(row.retail_price),
-    compare_at_price: row.compare_at_price === null ? null : Number(row.compare_at_price),
+    retail_price: storefrontConfig.showPrices ? Number(row.retail_price) : 0,
+    compare_at_price: storefrontConfig.showPrices && row.compare_at_price !== null ? Number(row.compare_at_price) : null,
     in_stock: row.in_stock,
     battery_type: row.battery_type,
     battery_type_name: row.battery_type_name,

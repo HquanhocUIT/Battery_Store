@@ -82,6 +82,34 @@ These three values are public browser configuration. Never put service-role or
 payment secret keys in `NEXT_PUBLIC_*` variables. Rebuild after changing a public
 environment variable. Verify that the Vercel plan permits the intended use.
 
+## Temporary catalog-only mode
+
+The storefront currently accepts enquiries rather than online orders while
+prices are being updated. `frontend/src/lib/storefront-config.ts` disables the
+cart, checkout and displayed prices. Product browsing, contact options, customer
+accounts, existing order history and admin tools remain available.
+
+- `/gio-hang` temporarily redirects to `/san-pham`.
+- `/thanh-toan` temporarily redirects to `/lien-he`.
+- `POST /api/orders` returns HTTP 503 with `ONLINE_ORDERING_PAUSED`.
+- Migration `0018_pause_online_ordering.sql` revokes browser roles' access to
+  `create_order`, including calls from already-open tabs and older deployments.
+- Stored prices, stock and existing orders are preserved.
+
+To reopen sales, first review actual prices, stock and payment settings. Create
+a **new** migration granting `EXECUTE` on
+`public.create_order(jsonb, jsonb, text, text)` to `anon, authenticated`; do not
+edit an applied migration. Apply it, set `onlineOrderingEnabled` and `showPrices`
+to `true`, redeploy and verify the checkout flow before advertising online sales.
+
+## Custom domain
+
+Both `acquythanhtuan.com.vn` and `www.acquythanhtuan.com.vn` are attached to the
+Vercel project. DNS is managed externally at the domain provider. Use the records
+reported by `vercel domains verify` for this project, then verify both HTTPS
+hosts. Keep existing email records intact. Custom-domain activation depends on
+the DNS records being saved at the provider and propagating.
+
 ## Verify the deployed version
 
 - API `/api/health` returns HTTP 200.
@@ -89,4 +117,5 @@ environment variable. Verify that the Vercel plan permits the intended use.
 - The storefront catalog and product detail pages load from the cloud database.
 - Authentication redirects stay on the deployed frontend.
 - Admin pages reject visitors and customer accounts.
-- Submit a controlled test order only after actual prices and stock are entered.
+- In catalog-only mode, cart and checkout redirect and order creation is rejected.
+- Submit a controlled test order only after online ordering is deliberately reopened.

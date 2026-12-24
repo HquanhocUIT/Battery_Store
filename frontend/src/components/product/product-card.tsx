@@ -5,6 +5,7 @@ import type { Product } from "@/types/product";
 import { getPublicProductImageUrl } from "@/lib/productImage";
 import { AddToCartButton } from "@/components/product/add-to-cart-button";
 import { ProductPrice } from "@/components/product/product-price";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 export function ProductCard({ product }: { product: Product }) {
   const imageUrl = product.images[0] ? getPublicProductImageUrl(product.images[0]) : null;
@@ -84,7 +85,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-auto space-y-3.5 pt-5">
           <ProductPrice retailPrice={product.retail_price} compareAtPrice={product.compare_at_price} />
-          {product.retail_price <= 0 ? (
+          {!storefrontConfig.onlineOrderingEnabled || product.retail_price <= 0 ? (
             <Link
               href={href}
               className="flex min-h-10 items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--canvas)] px-3.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)] hover:bg-white focus-visible:outline-[var(--forest)]"

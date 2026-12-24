@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { Product } from "@/types/product";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 export interface CartLine {
   product: Product;
@@ -23,7 +24,7 @@ export const useCartStore = create<CartState>()(
       lines: [],
       add: (product) =>
         set((state) => {
-          if (!product.in_stock || product.retail_price <= 0) return state;
+          if (!storefrontConfig.onlineOrderingEnabled || !product.in_stock || product.retail_price <= 0) return state;
           const existing = state.lines.find((line) => line.product.id === product.id);
           if (!existing) return { lines: [...state.lines, { product, quantity: 1 }] };
           return {

@@ -13,6 +13,7 @@ import { AddToCartButton } from "@/components/product/add-to-cart-button";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { getProductBySlug } from "@/server/repositories/productRepository";
 import { ProductPrice } from "@/components/product/product-price";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 type ProductDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -171,15 +172,17 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
           <div className="mt-7">
             <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
-              <div className="w-full sm:flex-1">
-                <AddToCartButton product={product} />
-              </div>
+              {storefrontConfig.onlineOrderingEnabled && (
+                <div className="w-full sm:flex-1">
+                  <AddToCartButton product={product} />
+                </div>
+              )}
               <a
                 href="tel:0914973978"
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--ink)] transition hover:border-[var(--forest)] hover:bg-[var(--rose-soft)] hover:text-[var(--forest)] sm:w-auto"
               >
                 <Phone size={15} aria-hidden="true" />
-                Tư vấn
+                Gọi tư vấn báo giá
               </a>
               <a
                 href="https://zalo.me/0914973978"

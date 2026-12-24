@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { BatteryCharging, Menu, X } from "lucide-react";
 import { CartCount } from "@/components/cart/cart-count";
 import { AccountNav } from "@/components/account/account-nav";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 const navigation = [
   { href: "/", label: "Trang chủ" },
@@ -84,7 +85,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <CartCount />
+          {storefrontConfig.onlineOrderingEnabled && <CartCount />}
           <AccountNav />
           <button
             id="navigation-toggle"

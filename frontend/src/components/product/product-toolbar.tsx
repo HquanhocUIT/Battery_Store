@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import { catalogSortOptions, isCatalogSort, type CatalogSort } from "@/lib/catalog-filters";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 interface ProductToolbarProps {
   query: string;
@@ -71,7 +72,7 @@ export function ProductToolbar({
           aria-controls="catalog-results"
           className="h-10 w-full cursor-pointer appearance-none rounded-full border border-[var(--line)] bg-[var(--surface)] pl-4 pr-9 text-sm font-medium text-[var(--ink)] shadow-[var(--shadow-sm)] transition focus:border-[var(--ink)] focus:outline-none"
         >
-          {catalogSortOptions.map((option) => (
+          {catalogSortOptions.filter((option) => storefrontConfig.showPrices || option.value === "newest").map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>

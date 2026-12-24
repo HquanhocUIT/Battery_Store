@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { orderingPausedMessage, storefrontConfig } from "@/lib/storefront-config";
 
 type OrderRequest = {
   items: Array<{ product_id: string; quantity: number }>;
@@ -17,6 +18,13 @@ type OrderRequest = {
 };
 
 export async function POST(request: Request) {
+  if (!storefrontConfig.onlineOrderingEnabled) {
+    return NextResponse.json(
+      { code: "ONLINE_ORDERING_PAUSED", message: orderingPausedMessage },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   let rawPayload: unknown;
   try {
     rawPayload = await request.json();

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+import Link from "next/link";
+import { Check, MessageCircle, ShoppingBag } from "lucide-react";
 import type { Product } from "@/types/product";
 import { useCartStore } from "@/hooks/useCart";
 import { useCartHydrated } from "@/components/cart/cart-hydrator";
+import { storefrontConfig } from "@/lib/storefront-config";
 
 export function AddToCartButton({ product }: { product: Product }) {
   const add = useCartStore((state) => state.add);
@@ -15,6 +17,18 @@ export function AddToCartButton({ product }: { product: Product }) {
     add(product);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
+  }
+
+  if (!storefrontConfig.onlineOrderingEnabled) {
+    return (
+      <Link
+        href="/lien-he"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--forest)] px-4 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)]"
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        Liên hệ tư vấn
+      </Link>
+    );
   }
 
   const disabled = !hydrated || !product.in_stock || product.retail_price <= 0;

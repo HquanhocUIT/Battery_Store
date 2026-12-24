@@ -6,6 +6,11 @@ A Vietnamese battery retail application with a customer storefront and an operat
 
 [Live Demo](https://battery-store-kappa.vercel.app) · [API Docs](https://battery-store-api-4st1.onrender.com/docs) · [API Health](https://battery-store-api-4st1.onrender.com/api/health) · [Deployment Guide](docs/deployment.md)
 
+> **Current storefront mode:** Product catalog and quote enquiries. Online cart,
+> checkout and listed prices are temporarily disabled while prices are updated.
+> Existing orders and the implemented checkout code are retained. See the
+> [deployment guide](docs/deployment.md#temporary-catalog-only-mode) for reopening.
+
 ![Next.js 16.5.1](https://img.shields.io/badge/Next.js-16.5.1-111111?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
