@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BatteryCharging, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { CartCount } from "@/components/cart/cart-count";
 import { AccountNav } from "@/components/account/account-nav";
 import { storefrontConfig } from "@/lib/storefront-config";
@@ -38,9 +39,7 @@ export function SiteHeader() {
           className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-[var(--chrome-accent)]"
           aria-label="Ắc Quy Thanh Tuấn, trang chủ"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[var(--chrome-accent)] to-[var(--chrome-accent-strong)] text-[var(--chrome-on-accent)] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:size-10">
-            <BatteryCharging size={21} strokeWidth={1.9} aria-hidden="true" />
-          </span>
+          <BrandMark className="size-9 shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 sm:size-10" />
           <span className="leading-tight">
             <span className="block text-xs font-extrabold tracking-tight sm:text-base">
               Ắc Quy <span className="text-[var(--chrome-accent)]">Thanh Tuấn</span>

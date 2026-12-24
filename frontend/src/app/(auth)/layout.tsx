@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BatteryCharging } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 
 export default function AuthLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -12,9 +12,7 @@ export default function AuthLayout({ children }: Readonly<{ children: ReactNode 
           aria-hidden="true"
         />
         <Link href="/" className="relative inline-flex items-center gap-2.5 font-extrabold">
-          <span className="grid size-9 place-items-center rounded-xl bg-[var(--forest)] text-white">
-            <BatteryCharging size={19} aria-hidden="true" />
-          </span>
+          <BrandMark className="size-9 shrink-0 shadow-sm" />
           Ắc Quy Thanh Tuấn
         </Link>
         <div className="relative max-w-md">

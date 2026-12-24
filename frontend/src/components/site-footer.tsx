@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, BatteryCharging, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 
 export function SiteFooter() {
   return (
@@ -10,9 +11,7 @@ export function SiteFooter() {
       <div className="page-wrap grid gap-10 py-14 md:grid-cols-[1.25fr_0.75fr_0.95fr_0.95fr]">
         <div>
           <Link href="/" className="group inline-flex items-center gap-2.5 text-lg font-extrabold text-[var(--footer-ink)]">
-            <span className="grid size-10 place-items-center rounded-xl bg-[var(--footer-badge-bg)] text-[var(--footer-badge-ink)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-              <BatteryCharging size={23} aria-hidden="true" />
-            </span>
+            <BrandMark className="size-10 shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2" />
             Ắc Quy Thanh Tuấn
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--footer-description)]">
