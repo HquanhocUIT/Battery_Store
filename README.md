@@ -4,7 +4,7 @@
 
 A Vietnamese battery retail application with a customer storefront and an operations dashboard for products, orders, inventory, and payment instructions. Built with **Next.js, TypeScript, FastAPI, and PostgreSQL**, with separate deployments on Vercel, Render, and Supabase.
 
-[Live Demo](https://battery-store-kappa.vercel.app) · [API Docs](https://battery-store-api-4st1.onrender.com/docs) · [API Health](https://battery-store-api-4st1.onrender.com/api/health) · [Deployment Guide](docs/deployment.md)
+[Live Website](https://acquythanhtuan.com.vn) · [API Docs](https://battery-store-api-4st1.onrender.com/docs) · [API Health](https://battery-store-api-4st1.onrender.com/api/health) · [Deployment Guide](docs/deployment.md)
 
 > **Current storefront mode:** Product catalog and quote enquiries. Online cart,
 > checkout and listed prices are temporarily disabled while prices are updated.
@@ -24,7 +24,7 @@ Battery selection depends on more than a product name: customers need to compare
 
 This project brings those workflows into one application. Its engineering scope covers responsive UI, client state, API contracts, relational modeling, database transactions, access control, and cloud deployment.
 
-The demo includes **99 product models**, **17 SQL migrations**, and **12 automated tests** covering catalog filtering and API deployment boundaries. The interface is in Vietnamese; this documentation is in English for portfolio review.
+The demo includes **99 product models**, **18 SQL migrations**, and **12 automated tests** covering catalog filtering and API deployment boundaries. The interface is in Vietnamese; this documentation is in English for portfolio review.
 
 ## Features
 
@@ -193,7 +193,7 @@ Deployment verification on **11 December 2026** included a successful build, all
 
 | Service | Hosting | Responsibility |
 | --- | --- | --- |
-| [Storefront](https://battery-store-kappa.vercel.app) | Vercel | Next.js UI, server actions, and application routes |
+| [Storefront](https://acquythanhtuan.com.vn) | Vercel | Next.js UI, server actions, and application routes |
 | [API](https://battery-store-api-4st1.onrender.com/api/health) | Render | Checkout validation and API documentation |
 | Database and Auth | Supabase Cloud | PostgreSQL, identity, RLS, and a configured media bucket |
 

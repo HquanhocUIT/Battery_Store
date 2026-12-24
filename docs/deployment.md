@@ -5,7 +5,8 @@ the local Docker addresses in `.env.local` cannot be used by either platform.
 
 ## Configured targets
 
-- Frontend: https://battery-store-kappa.vercel.app
+- Frontend: https://acquythanhtuan.com.vn
+- Vercel fallback: https://battery-store-kappa.vercel.app
 - Frontend project: https://vercel.com/quandeeptryuit/battery-store
 - API: https://battery-store-api-4st1.onrender.com
 - API dashboard: https://dashboard.render.com/web/srv-dce1pq61egvs738u4ojg
@@ -29,7 +30,9 @@ Use `render.yaml` to create the service, or configure a Python web service with:
 - `CORS_ORIGINS`: exact frontend URL, for example `https://your-project.vercel.app`
 
 Multiple permitted origins can be comma-separated. Paths and wildcards are
-rejected. Add a custom domain to this list when the storefront domain changes.
+rejected. The deployed allowlist includes `https://acquythanhtuan.com.vn`,
+`https://www.acquythanhtuan.com.vn` and the Vercel fallback. Add any future
+storefront domain changes explicitly.
 Vercel preview URLs are not automatically allowed.
 
 The Blueprint explicitly selects the free plan. Free instances can sleep when
@@ -105,10 +108,22 @@ to `true`, redeploy and verify the checkout flow before advertising online sales
 ## Custom domain
 
 Both `acquythanhtuan.com.vn` and `www.acquythanhtuan.com.vn` are attached to the
-Vercel project. DNS is managed externally at the domain provider. Use the records
-reported by `vercel domains verify` for this project, then verify both HTTPS
-hosts. Keep existing email records intact. Custom-domain activation depends on
-the DNS records being saved at the provider and propagating.
+Vercel project and verified with HTTPS certificates. The `www` host redirects
+to the apex with HTTP 308 and preserves the request path. DNS is managed
+externally through iNET.
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `216.198.79.1` |
+| A | `@` | `64.29.17.1` |
+| CNAME | `www` | `25bfb04cbbd7055b.vercel-dns-017.com` |
+
+These are the project-specific values verified on 2026-12-24. For future DNS
+changes, use the current recommendations from `vercel domains verify` and keep
+existing email records intact.
+
+Supabase Auth Site URL is `https://acquythanhtuan.com.vn`. Both custom hosts,
+the Vercel fallback and local development remain in the redirect allowlist.
 
 ## Verify the deployed version
 
